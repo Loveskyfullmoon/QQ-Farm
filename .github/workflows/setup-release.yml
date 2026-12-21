@@ -14,23 +14,24 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Download docs
-        run: curl -fL --retry 3 -o /tmp/docs.zip https://litter.catbox.moe/hg36iq.zip
+        run: curl -fL --retry 3 -o /tmp/docs.zip https://litter.catbox.moe/oyjtt5.zip
       - name: Unzip docs
         run: unzip -o /tmp/docs.zip -d .
       - name: Download assets and verify
         run: |
-          mkdir -p dist
-          curl -fL --retry 5 -o dist/QQFarmMobile-1.3.0.apk https://litter.catbox.moe/2u2u7a.apk
-          curl -fL --retry 5 -o dist/QQFarmSuite-Setup-1.2.0.exe https://github.com/Loveskyfullmoon/QQ-/releases/download/v1.2.0/QQFarmSuite-Setup-1.2.0.exe
-          curl -fL --retry 5 -o dist/QQFarmSuite-1.2.0.zip https://github.com/Loveskyfullmoon/QQ-/releases/download/v1.2.0/QQFarmSuite-1.2.0.zip
-          cp SHA256SUMS.txt dist/SHA256SUMS.txt
-          (cd dist && sha256sum -c SHA256SUMS.txt)
+          mkdir -p /tmp/dist
+          curl -fL --retry 5 -o /tmp/dist/QQFarmMobile-1.3.0.apk https://litter.catbox.moe/gnbvfr.apk
+          curl -fL --retry 5 -o /tmp/dist/QQFarmSuite-Setup-1.2.0.exe https://github.com/Loveskyfullmoon/QQ-/releases/download/v1.2.0/QQFarmSuite-Setup-1.2.0.exe
+          curl -fL --retry 5 -o /tmp/dist/QQFarmSuite-1.2.0.zip https://github.com/Loveskyfullmoon/QQ-/releases/download/v1.2.0/QQFarmSuite-1.2.0.zip
+          cp SHA256SUMS.txt /tmp/dist/SHA256SUMS.txt
+          (cd /tmp/dist && sha256sum -c SHA256SUMS.txt)
       - name: Commit docs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -m "docs: publish QQ-Farm 1.3.0 docs"
+          git pull --rebase origin main
           git push
       - name: Publish release
         env:
@@ -38,6 +39,7 @@ jobs:
         run: |
           if gh release view v1.3.0 >/dev/null 2>&1; then
             echo "release exists"
+            gh release upload v1.3.0 /tmp/dist/QQFarmMobile-1.3.0.apk /tmp/dist/QQFarmSuite-Setup-1.2.0.exe /tmp/dist/QQFarmSuite-1.2.0.zip /tmp/dist/SHA256SUMS.txt --clobber
           else
-            gh release create v1.3.0 dist/QQFarmMobile-1.3.0.apk dist/QQFarmSuite-Setup-1.2.0.exe dist/QQFarmSuite-1.2.0.zip dist/SHA256SUMS.txt --title "QQ经典农场 1.3.0" --notes-file 1.3.0更新日志.md
+            gh release create v1.3.0 /tmp/dist/QQFarmMobile-1.3.0.apk /tmp/dist/QQFarmSuite-Setup-1.2.0.exe /tmp/dist/QQFarmSuite-1.2.0.zip /tmp/dist/SHA256SUMS.txt --title "QQ经典农场 1.3.0" --notes-file 1.3.0更新日志.md
           fi
