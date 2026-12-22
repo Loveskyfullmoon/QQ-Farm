@@ -1,4 +1,0 @@
-Tue Dec 22 16:34:15 UTC 2026
-http=206 size=10485760 time=18.242078 speed=574811
-curl_exit=0
--rw-r--r-- 1 runner runner 10485760 Dec 22 16:34 /tmp/part
