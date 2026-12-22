@@ -1,4 +1,0 @@
-Tue Dec 22 16:27:18 UTC 2026
-http=206 size=10485760 time=2.471684 speed=4242354 url=https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/e58ab29846bb49e7be3a59868b11ab28~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=2026122223505203AEA3DF549F4A1D80FC&rrcfp=935dee89&x-expires=1798560510&x-signature=A9mdhOBYbSqynC6MpJdWZuSdfC0%3D
-curl_exit=0
--rw-r--r-- 1 runner runner 10485760 Dec 22 16:27 /tmp/part
